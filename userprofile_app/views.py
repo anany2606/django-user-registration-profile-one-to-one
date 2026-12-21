@@ -1,7 +1,8 @@
-from django.contrib.auth import login
+from django.contrib.auth import login,logout
 from django.db import transaction
 from django.shortcuts import redirect, render
 from userprofile_app import forms
+from django.contrib.auth.decorators import login_required
 
 
 def register(request):
@@ -83,6 +84,10 @@ def login_view(request):
     return render(request,'login.html',{'login_form':login_form})
 
 
-
+@login_required
 def home(request):
     return render(request, 'home.html')
+
+def logout_page(request):
+    logout(request)
+    return redirect('login')
