@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Profile Page
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card card-header text-black mb-2 text-center">
+        <h1>Personal Information</h1>
+    </div>
+    <table class="table table-bordered table-striped text-center">
+        <tr>
+            <td>USERNAME</td>
+            <td>{{user.username}}</td>
+        </tr>
+        <tr>
+            <td>FIRST NAME</td>
+            <td>{{user.first_name}}</td>
+        </tr>
+        <tr>
+            <td>Last Name</td>
+            <td>{{user.last_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{user.email}}</td>
+        </tr>
+        <tr>
+            <td>Age</td>
+            <td>{{user.userprofile.age}}</td>
+        </tr>
+        <tr>
+            <td>Gender</td>
+            <td>{{user.userprofile.gender}}</td>
+        </tr>
+        <tr>
+            <td>Adress</td>
+            <td>{{user.userprofile.adress}}</td>
+        </tr>
+        <tr>
+            <td>Phone Number</td>
+            <td>{{user.userprofile.phone_no}}</td>
+        </tr>
+        <tr>
+            <td>DOB</td>
+            <td>{{user.userprofile.dob}}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
